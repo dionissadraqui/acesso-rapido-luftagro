@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala de Operações | Luft Logistics</title>
+<meta name="description" content="Acesso rápido a todos os sistemas da Luft Logistics.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sala de Operações | Luft Logistics">
+<meta property="og:description" content="Acesso rápido a todos os sistemas da Luft Logistics.">
+<meta property="og:image" content="https://SEU-SITE.netlify.app/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a2a66">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050f24;--azul:#0a2a66;--azul2:#1560d4;--ciano:#37d4ff;--texto:#e8f0ff;--suave:#8aa4cf;--card:rgba(14,40,92,.55)}
+*{box-sizing:border-box;margin:0}
+html{min-height:100%}
+body{min-height:100vh;font-family:'Exo 2','Segoe UI',Arial,sans-serif;color:var(--texto);
+background:radial-gradient(1200px 600px at 80% -10%,#12408f55,transparent 60%),radial-gradient(900px 500px at 0% 100%,#0b3a8c40,transparent 60%),linear-gradient(180deg,#071a3d,var(--bg));
+background-attachment:fixed;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+background-image:linear-gradient(rgba(55,150,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(55,150,255,.07) 1px,transparent 1px);background-size:48px 48px;
+-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.wrap{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:14px 28px 12px}
+.topo{display:grid;grid-template-columns:1fr minmax(0,520px) 1fr;align-items:center;gap:20px}
+.topo .rel{justify-self:end}
+.saud{font-size:clamp(1.3rem,2.4vw,2rem);font-weight:700}
+.saud small{display:block;font-size:.9rem;font-weight:400;color:var(--suave);margin-top:2px}
+.rel{text-align:right;font-family:'Orbitron',Consolas,monospace}
+.hora{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:#d9f6ff;letter-spacing:.06em;
+text-shadow:0 0 6px #37d4ff,0 0 16px #37d4ff,0 0 34px #1f9bff,0 0 60px #1560d4}
+.data{white-space:nowrap;font-size:clamp(.7rem,1vw,.9rem);color:var(--ciano);letter-spacing:.08em;margin-top:2px;text-shadow:0 0 8px #37d4ffaa}
+.banner{width:100%;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px #0008,0 0 0 1px #2a6bd155}
+.banner img{display:block;width:100%;height:auto}
+.barra{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;gap:12px;flex-wrap:wrap}
+.barra h2{font-size:1.05rem;font-weight:600;color:var(--suave)}
+#instalar{display:none;align-items:center;gap:8px;cursor:pointer;border:0;color:#fff;font:600 .95rem 'Exo 2',sans-serif;padding:11px 20px;border-radius:10px;
+background:linear-gradient(135deg,var(--azul2),#0d3f9c);box-shadow:0 0 18px #1560d488}
+#instalar:hover{box-shadow:0 0 26px #37d4ffaa}
+#instalar svg{width:18px;height:18px}
+.grade{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(84px,1fr);gap:14px}
+@media(max-width:1500px){.grade{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:1200px){.grade{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:850px){.grade{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grade{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);padding:clamp(12px,1.2vw,22px);min-width:0;text-decoration:none;color:var(--texto);background:var(--card);
+border:1px solid #2a6bd155;border-radius:14px;backdrop-filter:blur(6px);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px);border-color:var(--ciano);background:rgba(20,70,160,.6);box-shadow:0 8px 28px #0007,0 0 22px #37d4ff55;outline:none}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.ico{flex:none;width:clamp(52px,4.4vw,84px);height:clamp(52px,4.4vw,84px);border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1b6fe0,#0a2f75);box-shadow:inset 0 0 0 1px #ffffff22}
+.ico svg{width:56%;height:56%;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover .ico{box-shadow:0 0 16px #37d4ff99,inset 0 0 0 1px #ffffff44}
+.nome{font-weight:700;font-size:clamp(1rem,1.35vw,1.5rem);line-height:1.2}
+.desc{font-size:clamp(.8rem,.95vw,1.05rem);color:var(--suave);margin-top:3px}
+.interno{display:inline-block;margin-top:5px;font-size:.7rem;color:#ffd27a;border:1px solid #ffd27a66;border-radius:6px;padding:1px 6px}
+footer{margin-top:12px;text-align:center;color:var(--suave);font-size:.8rem}
+footer a{color:var(--ciano);text-decoration:none;font-weight:600}
+footer a:hover{text-shadow:0 0 10px #37d4ff;text-decoration:underline}
+.dica{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0a2a66;border:1px solid var(--ciano);padding:12px 18px;border-radius:10px;max-width:90vw;z-index:9}
+@media(max-width:1000px){.topo{grid-template-columns:1fr;text-align:center}.topo .rel{justify-self:center;text-align:center}.banner{order:-1;max-width:520px;margin:0 auto}.rel{text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">
+    <div class="saud"><span id="saudacao">Olá</span><small>Bem-vindo à Sala de Operações</small></div>
+    <div class="banner"><img src="img/titulo.png" alt="Sala de Operações Luft Logistics"></div>
+    <div class="rel"><div class="hora" id="hora">00:00:00</div><div class="data" id="data"></div></div>
+  </div>
+  <div class="barra">
+    <h2>Acesso rápido aos sistemas</h2>
+    <button id="instalar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Instalar na tela inicial</button>
+  </div>
+  <main class="grade" id="grade"></main>
+  <footer>Luft Logistics · Sala de Operações</footer>
+</div>
+<div class="dica" id="dica"></div>
+<script>
+const I={
+lista:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+grafico:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/>',
+folha:'<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10"/>',
+medidor:'<path d="M4 18a8 8 0 1116 0M12 18l4-6M7 18h.01M17 18h.01"/>',
+relat:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 15v-3M12 15V8M16 15v-5"/>',
+caminhao:'<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8M6 19a2 2 0 100-.01M17 19a2 2 0 100-.01"/>',
+globo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/>',
+grade:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+torre:'<path d="M12 3v18M8 21h8M9 21l3-12 3 12M7 8a7 7 0 000-5M17 8a7 7 0 010-5"/><circle cx="12" cy="8" r="1"/>',
+caixa:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
+check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 9h3M14 15h3"/>',
+camadas:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/>',
+entsai:'<path d="M3 8h12M11 4l4 4-4 4M21 16H9M13 12l-4 4 4 4"/>',
+prancheta:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8 10h8M8 14h8M8 18h5"/>',
+pizza:'<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 119 3.5"/>',
+patio:'<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+chave:'<path d="M14.7 6.3a4 4 0 005 5L21 12.6 12.6 21a2.1 2.1 0 01-3-3L18 9.6M14.7 6.3a4 4 0 00-5-3l2.5 2.5-1.6 3.1L7.5 10.5 5 8a4 4 0 003.3 5.7"/>',
+roda:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3.5 8l6 3.4M14.5 12.6l6 3.4M3.5 16l6-3.4M14.5 11.4l6-3.4"/>',
+fone:'<path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H5a1 1 0 01-1-1zM20 14h-3v5h2a1 1 0 001-1zM17 19c0 1.5-2 2-5 2"/>'
+};
+const L=[
+['Backlog','Pendências e demandas','https://luft-backlog.vercel.app/','lista'],
+['Luft Analytics','Indicadores e análises','https://luftanalytics.com.br/','grafico'],
+['Painel NF-e x CT-e','Conferência fiscal','https://luft-painel-nf-e-x-ct-e.streamlit.app/','doc'],
+['Wiser Agro','Login Wiser','https://agro.wiser.log.br/login','folha'],
+['Painel Tropics','Painel operacional','https://painel-tropics.netlify.app/','medidor'],
+['Controle de Entrada e Saída','','https://10.0.40.251:30443/#/view_report/user','entsai'],
+['Gestão de Frota','Controle da frota','https://gestao-d-frota.streamlit.app/','caminhao'],
+['Tropics','Menu do sistema','https://tropics.com.br/TWMenu.aspx','globo'],
+['Autotrac','Supervisor de rastreamento','https://www.autotrac-online.com.br/Supervisor/Pages/login.aspx?error=permissionIsNull','radar'],
+['Sistemas Luft Agro','Portal de sistemas','https://sistemas.luftagro.com.br/Home','grade'],
+['Jornada Online','Controle de jornada','https://www.jornadaonline.com.br/Account/Login?ReturnUrl=%2F','relogio'],
+['Inventário de Frota Geral','','https://lufttorredecontrole.streamlit.app/','prancheta'],
+['Relatório Looker Studio','Painel de dados','https://datastudio.google.com/reporting/c9eb6ffd-02ad-4861-b4f2-49da4fda129c/page/FTa5C','pizza'],
+['Almoxarifado','Estoque e materiais','https://luftalmoxarifado.streamlit.app/','caixa'],
+['Inspeção de Checklist','Checklists de inspeção','https://inspecao-de-checklist.netlify.app/','check'],
+['Protheus','ERP Totvs','https://transportesluft192934.protheus.cloudtotvs.com.br:4020/01/#/login','camadas'],
+['Controle de Pátio Barueri','Torre do pátio','https://controledepatiobarueri.lovable.app/torre','patio'],
+['Ordens de Serviço','Painel de OS','https://ordensdeservicoluft.lovable.app/dashboard','chave'],
+['Roda Mais','Acesso ao sistema','https://roda-mais.luftdevelopers.com/auth','roda'],
+['Helpdesk','Abrir e acompanhar chamados','https://helpdesk.luft.com.br/','fone']
+];
+document.getElementById('grade').innerHTML=L.map(([n,d,u,i,int])=>
+`<a class="btn" href="${u}" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24">${I[i]}</svg></span><span><div class="nome">${n}</div>${d?`<div class="desc">${d}</div>`:''}${int?'<span class="interno">só na rede interna</span>':''}</span></a>`).join('');
+
+const p=n=>String(n).padStart(2,'0');
+function tick(){
+  const d=new Date(),h=d.getHours();
+  hora.textContent=`${p(h)}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  const s=d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  data.textContent=s.charAt(0).toUpperCase()+s.slice(1);
+  saudacao.textContent=h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite';
+}
+tick();setInterval(tick,1000);
+
+let ev;
+const btn=document.getElementById('instalar'),dica=document.getElementById('dica');
+const jaApp=matchMedia('(display-mode: standalone)').matches;
+if(!jaApp)btn.style.display='inline-flex';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;});
+btn.onclick=async()=>{
+  if(ev){ev.prompt();await ev.userChoice;ev=null;return;}
+  dica.textContent='No Chrome ou Edge, clique no ícone de instalar na barra de endereço (ou menu ⋮ > "Instalar Sala de Operações"). É necessário abrir o site pelo endereço https.';
+  dica.style.display='block';setTimeout(()=>dica.style.display='none',7000);
+};
+addEventListener('appinstalled',()=>btn.style.display='none');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
